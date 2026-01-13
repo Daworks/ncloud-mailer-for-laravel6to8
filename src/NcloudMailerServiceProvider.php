@@ -14,15 +14,10 @@
 			]);
 
             $sender = function ($app) {
-                $config = [
-                    'auth_key' => config('ncloud-mailer.auth_key') ?? env('NCLOUD_AUTH_KEY'),
-                    'service_secret' => config('ncloud-mailer.service_secret') ?? env('NCLOUD_SERVICE_SECRET')
-                ];
+                $authKey = config('ncloud-mailer.auth_key') ?? env('NCLOUD_AUTH_KEY');
+                $serviceSecret = config('ncloud-mailer.service_secret') ?? env('NCLOUD_SERVICE_SECRET');
 
-                return new NcloudMailerDriver(
-                    $config['auth_key'],
-                    $config['service_secret']
-                );
+                return new NcloudMailerDriver($authKey, $serviceSecret);
             };
 
             if (class_exists(MailManager::class)) {

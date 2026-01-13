@@ -15,8 +15,14 @@
 		protected $serviceSecret;
 		protected $client;
 
-		public function __construct(string $authKey, string $serviceSecret)
+		public function __construct(?string $authKey, ?string $serviceSecret)
 		{
+			if (empty($authKey) || empty($serviceSecret)) {
+				throw new \InvalidArgumentException(
+					'Ncloud Mailer credentials are required. Please set NCLOUD_AUTH_KEY and NCLOUD_SERVICE_SECRET in your .env file.'
+				);
+			}
+
 			$this->authKey = $authKey;
 			$this->serviceSecret = $serviceSecret;
 			$this->client = new Client([
