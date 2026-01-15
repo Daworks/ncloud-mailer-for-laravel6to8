@@ -11,7 +11,7 @@
 		{
 			$this->publishes([
 				__DIR__ . '/../config/ncloud-mailer.php' => config_path('ncloud-mailer.php'),
-			]);
+			], 'config');
 
             $sender = function ($app) {
                 $authKey = config('ncloud-mailer.auth_key') ?? env('NCLOUD_AUTH_KEY');
